@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gloom | Complete Beauty, Intimate Care & Fashion Finds</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Gloom<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#shop">Collections</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- Promo Banner Slider -->
+    <section id="home" class="slider-section">
+        <div class="slider-container">
+            <!-- Slide 1 -->
+            <div class="slide active" style="background: linear-gradient(120deg, #ff758c 0%, #ff7eb3 50%, #c084fc 100%);">
+                <div class="slide-text">
+                    <span class="slide-badge">✨ Glow Deals</span>
+                    <h1>Up to <span>15% Off</span> on Trending Beauty Picks</h1>
+                    <p>Handpicked Hair, Skin, Nail & Lip essentials with direct shopping links.</p>
+                    <a href="#shop" class="btn-slide">Shop Deals Now →</a>
+                </div>
+                <div class="slide-img">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80" alt="Beauty Deals">
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide" style="background: linear-gradient(120deg, #a855f7 0%, #ec4899 60%, #fb7185 100%);">
+                <div class="slide-text">
+                    <span class="slide-badge">💄 Lip & Nail Shades</span>
+                    <h1>Bold & Pastel <span>Colors</span> You'll Love</h1>
+                    <p>Preview velvet matte lip shades and glossy gel nail polishes before you buy.</p>
+                    <a href="#shop" class="btn-slide" onclick="filterProducts('lip', document.querySelectorAll('.cat-btn')[5])">Explore Lips →</a>
+                </div>
+                <div class="slide-img">
+                    <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=80" alt="Lip Colors">
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide" style="background: linear-gradient(120deg, #38bdf8 0%, #818cf8 50%, #e879f9 100%);">
+                <div class="slide-text">
+                    <span class="slide-badge">🫧 Self-Care Guide</span>
+                    <h1>Head-to-Toe <span>Skincare</span> & Freshness</h1>
+                    <p>Gentle face washes, body scrubs, perfumes, and intimate care products all in one place.</p>
+                    <a href="#shop" class="btn-slide" onclick="filterProducts('skin', document.querySelectorAll('.cat-btn')[3])">Explore Skincare →</a>
+                </div>
+                <div class="slide-img">
+                    <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80" alt="Skincare">
+                </div>
+            </div>
+
+            <!-- Slider Dots -->
+            <div class="slider-dots">
+                <span class="dot active" onclick="goToSlide(0)"></span>
+                <span class="dot" onclick="goToSlide(1)"></span>
+                <span class="dot" onclick="goToSlide(2)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filter Section -->
+    <section id="shop" class="shop-section">
+        <div class="section-header">
+            <h2>Shop By <span>Category</span></h2>
+            <p>Tap any category below to filter your favorite beauty & self-care essentials</p>
+        </div>
+
+        <div class="category-bar">
+            <button class="cat-btn active" onclick="filterProducts('all', this)">✨ All</button>
+            <button class="cat-btn" onclick="filterProducts('hair', this)">💇‍♀️ Hair</button>
+            <button class="cat-btn" onclick="filterProducts('nail', this)">💅 Nails</button>
+            <button class="cat-btn" onclick="filterProducts('skin', this)">🧴 Skin</button>
+            <button class="cat-btn" onclick="filterProducts('leg', this)">🦵 Legs & Body</button>
+            <button class="cat-btn" onclick="filterProducts('lip', this)">💄 Lips</button>
+            <button class="cat-btn" onclick="filterProducts('intimate', this)">🫧 Underarms & Intimate</button>
+            <button class="cat-btn" onclick="filterProducts('perfume', this)">🌸 Perfumes & Mist</button>
+            <button class="cat-btn" onclick="filterProducts('makeup', this)">🎀 Makeup & Tools</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- About / Note Section -->
+    <section id="about" class="about-section">
+        <div class="about-card">
+            <h3>Why Shop via Gloom?</h3>
+            <p>We save you hours of searching across dozens of websites. Every item on Gloom is organized by category with shade previews and approximate prices so you can pick what fits your style and buy directly from trusted online stores like Daraz.</p>
+            <p class="disclaimer">*Prices and stock availability may vary on the seller's store. Always check reviews and choose gentle, dermatologist-tested products suitable for your skin type, especially for sensitive & intimate areas.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 <strong>Gloom</strong> Beauty Finds. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
