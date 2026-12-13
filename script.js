@@ -26,7 +26,72 @@ let allProducts = [];
 let activeCategory = "all";
 
 // ==========================================
-// 2. MAIN STOREFRONT LOGIC (index.html)
+// 2. PRODUCT DETAIL MODAL (POPUP)
+// ==========================================
+function ensureProductModal() {
+    if (document.getElementById("productModal")) return;
+    const modalHTML = `
+        <div id="productModal" class="prod-modal-overlay" onclick="if(event.target === this) closeProductModal()">
+            <div class="prod-modal-box">
+                <button class="modal-close-btn" onclick="closeProductModal()" title="Close">✕</button>
+                <div class="modal-content-grid">
+                    <div class="modal-img-wrap">
+                        <span id="modalCatTag" class="cat-tag">Beauty</span>
+                        <img id="modalImg" src="" alt="">
+                    </div>
+                    <div class="modal-info">
+                        <h2 id="modalTitle"></h2>
+                        <div id="modalPrice" class="modal-price"></div>
+                        <div id="modalShades" class="shades-row"></div>
+                        <div class="modal-desc-wrap">
+                            <p id="modalDesc"></p>
+                        </div>
+                        <div class="modal-actions">
+                            <button onclick="closeProductModal()" class="btn-modal-back">← Back</button>
+                            <a id="modalBuyLink" href="#" target="_blank" class="btn-modal-buy">Buy on Daraz →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    document.body.insertAdjacentHTML("beforeend", modalHTML);
+}
+
+function openProductModal(index) {
+    ensureProductModal();
+    const item = allProducts[index];
+    if (!item) return;
+
+    document.getElementById("modalCatTag").innerText = item.tag || CATEGORY_LABELS[item.category] || "Beauty";
+    document.getElementById("modalImg").src = item.image;
+    document.getElementById("modalImg").alt = item.name;
+    document.getElementById("modalTitle").innerText = item.name;
+    document.getElementById("modalPrice").innerText = item.price;
+    document.getElementById("modalDesc").innerText = item.desc;
+    document.getElementById("modalBuyLink").href = item.link;
+
+    const shadesEl = document.getElementById("modalShades");
+    if (item.shades && item.shades.length > 0) {
+        const dots = item.shades.map(color => `<span class="shade-dot" style="background:${color};"></span>`).join("");
+        shadesEl.innerHTML = `<span class="shades-label">Available Shades:</span> ${dots}`;
+        shadesEl.style.display = "flex";
+    } else {
+        shadesEl.style.display = "none";
+    }
+
+    document.getElementById("productModal").classList.add("open");
+    document.body.style.overflow = "hidden";
+}
+
+function closeProductModal() {
+    const modal = document.getElementById("productModal");
+    if (modal) modal.classList.remove("open");
+    document.body.style.overflow = "";
+}
+
+// ==========================================
+// 3. MAIN STOREFRONT LOGIC (index.html)
 // ==========================================
 function renderProducts(list) {
     const grid = document.getElementById("productGrid");
@@ -39,6 +104,7 @@ function renderProducts(list) {
     }
 
     list.forEach(item => {
+        const originalIndex = allProducts.indexOf(item);
         let shadesHTML = "";
         if (item.shades && item.shades.length > 0) {
             const dots = item.shades.map(color => `<span class="shade-dot" style="background:${color};"></span>`).join("");
@@ -51,7 +117,7 @@ function renderProducts(list) {
         }
 
         const card = `
-            <div class="product-card">
+            <div class="product-card" onclick="openProductModal(${originalIndex})">
                 <div class="img-wrap">
                     <span class="cat-tag">${item.tag || CATEGORY_LABELS[item.category] || "Beauty"}</span>
                     <img src="${item.image}" alt="${item.name}">
@@ -59,12 +125,12 @@ function renderProducts(list) {
                 <div class="card-body">
                     <div>
                         <h3>${item.name}</h3>
-                        <p class="card-desc">${item.desc}</p>
+                        <p class="card-desc desc-clamp">${item.desc}</p>
                         ${shadesHTML}
                     </div>
                     <div class="card-footer">
                         <span class="price">${item.price}</span>
-                        <a href="${item.link}" target="_blank" class="btn-buy">Buy on Daraz →</a>
+                        <a href="${item.link}" target="_blank" class="btn-buy" onclick="event.stopPropagation()">Buy on Daraz →</a>
                     </div>
                 </div>
             </div>
@@ -106,7 +172,7 @@ if (document.getElementById("productGrid")) {
 }
 
 // ==========================================
-// 3. AUTO PROMO BANNER SLIDER
+// 4. AUTO PROMO BANNER SLIDER
 // ==========================================
 let currentSlide = 0;
 const slides = document.querySelectorAll(".slide");
@@ -131,7 +197,7 @@ if (slides.length > 0) {
 }
 
 // ==========================================
-// 4. ADMIN PANEL LOGIC (admin.html)
+// 5. ADMIN PANEL LOGIC (admin.html)
 // ==========================================
 function checkGloomLogin() {
     const pass = document.getElementById("adminPass").value;
