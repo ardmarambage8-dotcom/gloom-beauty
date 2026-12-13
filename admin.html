@@ -5,116 +5,99 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel | Gloom Beauty</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 </head>
-<body class="admin-body">
+<body>
 
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-
-    <!-- Admin Login Screen -->
+    <!-- LOGIN SCREEN -->
     <div id="loginScreen" class="admin-login-wrap">
-        <div class="login-box">
-            <div class="logo" style="margin-bottom: 6px;">Gloom<span>.</span></div>
-            <p class="login-sub">Admin Portal — Manage your beauty catalog</p>
-            
-            <div class="input-group" style="text-align: left; margin-top: 22px;">
-                <label>Admin Password</label>
-                <input type="password" id="adminPass" placeholder="Enter password..." onkeypress="if(event.key === 'Enter') checkGloomLogin()">
-            </div>
-            
-            <button onclick="checkGloomLogin()" class="btn-main full-btn">Unlock Dashboard →</button>
-            <p id="loginError" class="error-msg"></p>
-            <a href="index.html" class="back-link">← Back to Live Website</a>
+        <div class="admin-login-box">
+            <a href="index.html" class="logo" style="display:inline-block; margin-bottom:10px;">Gloom<span>.</span></a>
+            <h2>Admin Portal</h2>
+            <p style="color:#6b5375; font-size:0.88rem;">Manage your beauty catalog</p>
+
+            <input type="password" id="adminPass" placeholder="Enter Admin Password" onkeypress="if(event.key==='Enter') checkGloomLogin()">
+            <p id="loginError" style="color:#e11d48; font-size:0.82rem; margin-bottom:10px;"></p>
+
+            <button onclick="checkGloomLogin()" class="btn-primary">Unlock Dashboard →</button>
+            <a href="index.html" style="display:inline-block; margin-top:16px; color:#db2777; font-size:0.85rem; text-decoration:none; font-weight:500;">← Back to Live Website</a>
         </div>
     </div>
 
-    <!-- Admin Dashboard -->
-    <div id="adminDashboard" style="display: none;">
-        <nav class="navbar">
-            <div class="logo">Gloom<span>.</span> <small class="admin-badge">Admin</small></div>
-            <div style="display: flex; gap: 12px; align-items: center;">
-                <a href="index.html" class="btn-outline">🌐 View Site</a>
-                <button onclick="logoutGloom()" class="btn-logout">Logout</button>
+    <!-- ADMIN DASHBOARD -->
+    <div id="adminDashboard" class="admin-container" style="display:none;">
+        <div class="admin-header">
+            <div>
+                <a href="index.html" class="logo">Gloom<span>.</span></a>
+                <p style="color:#6b5375; font-size:0.88rem;">Admin Dashboard</p>
             </div>
-        </nav>
+            <div style="display:flex; gap:10px;">
+                <a href="index.html" class="cat-btn" style="text-decoration:none;">View Website</a>
+                <button onclick="logoutGloom()" class="btn-del" style="padding:10px 18px; border-radius:25px;">Logout</button>
+            </div>
+        </div>
 
-        <div class="admin-container">
-            <!-- Left: Add New Product Form -->
+        <div class="admin-grid">
+            <!-- ADD PRODUCT FORM -->
             <div class="admin-card">
-                <h3>➕ Add New Product</h3>
-                <p class="panel-sub">New items appear immediately on your live website.</p>
-
+                <h3>Add New Beauty Product</h3>
                 <form id="gloomProductForm">
-                    <div class="input-group">
+                    <div class="form-group">
                         <label>Category</label>
                         <select id="pCategory" required>
-                            <option value="hair">💇‍♀️ Hair Care</option>
-                            <option value="nail">💅 Nail Care</option>
-                            <option value="skin">🧴 Skincare</option>
-                            <option value="leg">🦵 Legs & Body</option>
-                            <option value="lip">💄 Lips</option>
-                            <option value="intimate">🫧 Underarms & Intimate</option>
-                            <option value="perfume">🌸 Perfumes & Mist</option>
-                            <option value="makeup">🎀 Makeup & Tools</option>
+                            <option value="hair">Hair Care</option>
+                            <option value="nail">Nail Care</option>
+                            <option value="skin">Skincare</option>
+                            <option value="leg">Legs &amp; Body</option>
+                            <option value="lip">Lips</option>
+                            <option value="intimate">Underarms &amp; Intimate</option>
+                            <option value="perfume">Perfumes &amp; Mist</option>
+                            <option value="makeup">Makeup &amp; Tools</option>
                         </select>
                     </div>
-
-                    <div class="input-group">
+                    <div class="form-group">
                         <label>Product Name</label>
-                        <input type="text" id="pName" placeholder="e.g. Velvet Matte Lip Tint" required>
+                        <input type="text" id="pName" placeholder="e.g. IKT Hair Wax Stick - 75g" required>
                     </div>
-
-                    <div class="input-group">
+                    <div class="form-group">
                         <label>Price (LKR)</label>
-                        <input type="text" id="pPrice" placeholder="e.g. LKR 1,250" required>
+                        <input type="text" id="pPrice" placeholder="e.g. Rs. 1,391" required>
                     </div>
-
-                    <div class="input-group">
+                    <div class="form-group">
                         <label>Short Description</label>
-                        <textarea id="pDesc" rows="2" placeholder="Briefly describe key benefits..." required></textarea>
+                        <textarea id="pDesc" rows="3" placeholder="Enter product details..." required></textarea>
                     </div>
-
-                    <div class="input-group">
+                    <div class="form-group">
                         <label>Photo URL (Right-click image → Copy image address)</label>
                         <input type="url" id="pImage" placeholder="https://..." required>
                     </div>
-
-                    <div class="input-group">
+                    <div class="form-group">
                         <label>Daraz Affiliate Link</label>
                         <input type="url" id="pLink" placeholder="https://www.daraz.lk/..." required>
                     </div>
-
-                    <div class="input-group">
-                        <label>Color Shades (Optional — comma separated hex codes)</label>
+                    <div class="form-group">
+                        <label>Color Shades (Optional — hex codes separated by commas)</label>
                         <input type="text" id="pShades" placeholder="e.g. #e11d48, #db2777, #f472b6">
                     </div>
-
-                    <button type="submit" id="saveProdBtn" class="btn-main full-btn">Publish to Gloom ✨</button>
+                    <button type="submit" id="saveProdBtn" class="btn-primary">Publish to Gloom ✨</button>
                 </form>
             </div>
 
-            <!-- Right: Manage Published Products -->
+            <!-- PUBLISHED PRODUCTS LIST -->
             <div class="admin-card">
-                <div class="flex-row">
-                    <div>
-                        <h3>📦 Manage Products</h3>
-                        <p class="panel-sub">Products stored in Firebase Realtime Database</p>
-                    </div>
-                    <span id="prodCountBadge" class="pill-badge" style="margin: 0;">0 Items</span>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                    <h3 style="margin:0;">Live Products</h3>
+                    <span id="prodCountBadge" style="background:rgba(219,39,119,0.12); color:#db2777; padding:4px 12px; border-radius:20px; font-size:0.8rem; font-weight:600;">0 Items</span>
                 </div>
-
-                <div id="adminProductList" class="admin-prod-list">
-                    <p style="color: #6b5375; font-size: 0.9rem;">Loading products...</p>
+                <div id="adminProductList">
+                    <p style="color:#6b5375; font-size:0.9rem;">Loading products...</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
