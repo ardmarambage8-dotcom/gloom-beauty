@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Gloom Beauty</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Admin Login Screen -->
+    <div id="loginScreen" class="admin-login-wrap">
+        <div class="login-box">
+            <div class="logo" style="margin-bottom: 6px;">Gloom<span>.</span></div>
+            <p class="login-sub">Admin Portal — Manage your beauty catalog</p>
+            
+            <div class="input-group" style="text-align: left; margin-top: 22px;">
+                <label>Admin Password</label>
+                <input type="password" id="adminPass" placeholder="Enter password..." onkeypress="if(event.key === 'Enter') checkGloomLogin()">
+            </div>
+            
+            <button onclick="checkGloomLogin()" class="btn-main full-btn">Unlock Dashboard →</button>
+            <p id="loginError" class="error-msg"></p>
+            <a href="index.html" class="back-link">← Back to Live Website</a>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" style="display: none;">
+        <nav class="navbar">
+            <div class="logo">Gloom<span>.</span> <small class="admin-badge">Admin</small></div>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <a href="index.html" class="btn-outline">🌐 View Site</a>
+                <button onclick="logoutGloom()" class="btn-logout">Logout</button>
+            </div>
+        </nav>
+
+        <div class="admin-container">
+            <!-- Left: Add New Product Form -->
+            <div class="admin-card">
+                <h3>➕ Add New Product</h3>
+                <p class="panel-sub">New items appear immediately on your live website.</p>
+
+                <form id="gloomProductForm">
+                    <div class="input-group">
+                        <label>Category</label>
+                        <select id="pCategory" required>
+                            <option value="hair">💇‍♀️ Hair Care</option>
+                            <option value="nail">💅 Nail Care</option>
+                            <option value="skin">🧴 Skincare</option>
+                            <option value="leg">🦵 Legs & Body</option>
+                            <option value="lip">💄 Lips</option>
+                            <option value="intimate">🫧 Underarms & Intimate</option>
+                            <option value="perfume">🌸 Perfumes & Mist</option>
+                            <option value="makeup">🎀 Makeup & Tools</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Product Name</label>
+                        <input type="text" id="pName" placeholder="e.g. Velvet Matte Lip Tint" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Price (LKR)</label>
+                        <input type="text" id="pPrice" placeholder="e.g. LKR 1,250" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Short Description</label>
+                        <textarea id="pDesc" rows="2" placeholder="Briefly describe key benefits..." required></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Photo URL (Right-click image → Copy image address)</label>
+                        <input type="url" id="pImage" placeholder="https://..." required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Daraz Affiliate Link</label>
+                        <input type="url" id="pLink" placeholder="https://www.daraz.lk/..." required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Color Shades (Optional — comma separated hex codes)</label>
+                        <input type="text" id="pShades" placeholder="e.g. #e11d48, #db2777, #f472b6">
+                    </div>
+
+                    <button type="submit" id="saveProdBtn" class="btn-main full-btn">Publish to Gloom ✨</button>
+                </form>
+            </div>
+
+            <!-- Right: Manage Published Products -->
+            <div class="admin-card">
+                <div class="flex-row">
+                    <div>
+                        <h3>📦 Manage Products</h3>
+                        <p class="panel-sub">Products stored in Firebase Realtime Database</p>
+                    </div>
+                    <span id="prodCountBadge" class="pill-badge" style="margin: 0;">0 Items</span>
+                </div>
+
+                <div id="adminProductList" class="admin-prod-list">
+                    <p style="color: #6b5375; font-size: 0.9rem;">Loading products...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
