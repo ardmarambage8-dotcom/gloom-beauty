@@ -22,102 +22,21 @@ if (typeof firebase !== "undefined") {
     db = firebase.database();
 }
 
-// ==========================================
-// 2. DEFAULT SAMPLE PRODUCTS
-// ==========================================
-const defaultProducts = [
-    {
-        category: "hair",
-        tag: "Hair Care",
-        name: "Argan Oil Hair Serum",
-        desc: "Smooths frizz, adds silky shine, and protects hair from heat styling.",
-        price: "LKR 1,850",
-        shades: [],
-        image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80",
-        link: "https://www.daraz.lk/"
-    },
-    {
-        category: "nail",
-        tag: "Nail Care",
-        name: "Glossy Gel Nail Polish Set",
-        desc: "Chip-resistant, fast-drying salon finish nail polish in trendy pastel & bold colors.",
-        price: "LKR 950",
-        shades: ["#ff4d6d", "#f4a261", "#a855f7", "#fbcfe8"],
-        image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80",
-        link: "https://www.daraz.lk/"
-    },
-    {
-        category: "skin",
-        tag: "Skincare",
-        name: "Gentle Foaming Face Wash",
-        desc: "Removes oil and impurities gently while keeping skin fresh and hydrated.",
-        price: "LKR 1,450",
-        shades: [],
-        image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80",
-        link: "https://www.daraz.lk/"
-    },
-    {
-        category: "leg",
-        tag: "Legs & Body",
-        name: "Shea Butter Body Lotion",
-        desc: "Rich moisturizing lotion for silky smooth legs and glowing skin all day.",
-        price: "LKR 1,650",
-        shades: [],
-        image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=600&q=80",
-        link: "https://www.daraz.lk/"
-    },
-    {
-        category: "lip",
-        tag: "Lips",
-        name: "Velvet Matte Lip Color",
-        desc: "Long-lasting, non-drying matte finish available in flattering everyday shades.",
-        price: "LKR 1,100",
-        shades: ["#b91c1c", "#db2777", "#e11d48", "#c2410c"],
-        image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=80",
-        link: "https://www.daraz.lk/"
-    },
-    {
-        category: "intimate",
-        tag: "Underarms & Intimate",
-        name: "Gentle Underarm Brightening Cream",
-        desc: "Helps soothe and even out dark underarms and inner thighs with gentle Vitamin B3.",
-        price: "LKR 1,550",
-        shades: [],
-        image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80",
-        link: "https://www.daraz.lk/"
-    },
-    {
-        category: "perfume",
-        tag: "Perfumes & Mist",
-        name: "Floral Vanilla Body Mist",
-        desc: "Light, sweet, and long-lasting everyday fragrance mist perfect for tropical weather.",
-        price: "LKR 2,100",
-        shades: [],
-        image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80",
-        link: "https://www.daraz.lk/"
-    },
-    {
-        category: "makeup",
-        tag: "Makeup & Tools",
-        name: "Soft Glow BB Cream SPF 30",
-        desc: "Lightweight natural coverage that evens skin tone and protects from sun.",
-        price: "LKR 1,600",
-        shades: ["#f3d2b3", "#e0b68b", "#c69265"],
-        image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80",
-        link: "https://www.daraz.lk/"
-    }
-];
-
-let allProducts = [...defaultProducts];
+let allProducts = [];
 let activeCategory = "all";
 
 // ==========================================
-// 3. MAIN STOREFRONT LOGIC (index.html)
+// 2. MAIN STOREFRONT LOGIC (index.html)
 // ==========================================
 function renderProducts(list) {
     const grid = document.getElementById("productGrid");
     if (!grid) return;
     grid.innerHTML = "";
+
+    if (list.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #6b5375; padding: 40px 20px; font-size: 0.95rem;">No products added yet. Log in to the <strong>Admin Panel</strong> to publish your first beauty item! ✨</p>`;
+        return;
+    }
 
     list.forEach(item => {
         let shadesHTML = "";
@@ -168,27 +87,26 @@ function filterProducts(category, btn) {
 
 // Listen to Firebase for live added products
 if (document.getElementById("productGrid")) {
-    renderProducts(allProducts);
-
     if (db) {
         db.ref("gloom_products").on("value", (snapshot) => {
             const customItems = [];
             snapshot.forEach((child) => {
                 customItems.push(child.val());
             });
-            // Show newest custom items first, followed by defaults
-            allProducts = [...customItems.reverse(), ...defaultProducts];
+            allProducts = customItems.reverse();
             if (activeCategory === "all") {
                 renderProducts(allProducts);
             } else {
                 renderProducts(allProducts.filter(p => p.category === activeCategory));
             }
         });
+    } else {
+        renderProducts([]);
     }
 }
 
 // ==========================================
-// 4. AUTO PROMO BANNER SLIDER
+// 3. AUTO PROMO BANNER SLIDER
 // ==========================================
 let currentSlide = 0;
 const slides = document.querySelectorAll(".slide");
@@ -213,7 +131,7 @@ if (slides.length > 0) {
 }
 
 // ==========================================
-// 5. ADMIN PANEL LOGIC (admin.html)
+// 4. ADMIN PANEL LOGIC (admin.html)
 // ==========================================
 function checkGloomLogin() {
     const pass = document.getElementById("adminPass").value;
@@ -262,7 +180,7 @@ function loadGloomAdminList() {
         countBadge.innerText = `${count} Items`;
 
         if (count === 0) {
-            listEl.innerHTML = `<p style="color: #7e6688; font-size: 0.9rem;">No custom products added yet. Use the form on the left to add your first item!</p>`;
+            listEl.innerHTML = `<p style="color: #7e6688; font-size: 0.9rem;">No products added yet. Use the form on the left to add your first item!</p>`;
             return;
         }
 
